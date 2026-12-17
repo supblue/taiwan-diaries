@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Taiwan Diaries",
+  "short_name": "Taiwan Diaries",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6ef",
+  "theme_color": "#c9e1e6",
+  "icons": [
+    {
+      "src": "pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
