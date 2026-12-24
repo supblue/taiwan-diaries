@@ -84,11 +84,11 @@ const prepCategories=[
    ['bus7329','Bus 7329 → Shizhuo · 27/12','2 vé đã mua; xác nhận điểm xuống Shizhuo',true],
    ['zhaoping','Tàu Alishan → Zhaoping · 28/12','200 TWD / 2 vé · đã mua',true],
    ['qingout','Bus Taichung → Qingjing · 29/12','420 TWD / 2 vé · đã mua',true],
+   ['hsr29','HSR Chiayi → Taichung · 29/12','Tàu 622 · 10:08–10:30 · 760 TWD / 2 vé · đã thanh toán',true],
    ['hotelpay','Xác nhận thanh toán 4 khách sạn','Kiểm tra sao kê, khoản trả tiền mặt tại nơi ở']
   ]},
   {title:'Cần mua / chốt trước khi đi',items:[
    ['qingback','Mua 2 vé Qingjing → Taichung · 31/12','Kiểm tra chuyến sáng và điểm check-in',false,'https://nantou.welcometw.com/tour/OzwG?lang=en_US','Đặt vé'],
-   ['hsr29','Kiểm tra / mua HSR Chiayi → Taichung · 29/12','Chốt giờ khớp chuyến bus 29/12',false,'https://en.thsrc.com.tw/','HSR'],
    ['alishancar','Chốt xe riêng / xe đưa đón Alishan · 27–29/12','Shizhuo ↔ Fenqihu, Shizhuo ↔ Alishan, về HSR Chiayi'],
    ['homestay','Liên hệ YunMinGi','Xác nhận xe, phương án ăn tối và thanh toán'],
    ['airportin','Chốt xe sân bay → Taichung · 25/12','Sau khi nhập cảnh'],
@@ -99,6 +99,7 @@ const prepCategories=[
   ]},
   {title:'Lấy vé / xác nhận trước khi sử dụng',items:[
    ['hsrissue','Lấy vé HSR 27/12','T-EX QR hoặc vé giấy; dự kiến 26/12'],
+   ['hsr29issue','Lấy 2 vé HSR Chiayi → Taichung · 29/12','Ưu tiên lấy cùng vé 27/12 vào 26/12, hoặc trước giờ tàu 10:08. Dùng T Express (Collect & Distribute, mỗi người một điện thoại) hoặc vé giấy tại ga HSR / 7-Eleven / FamilyMart bằng mã đặt chỗ và hộ chiếu người đặt. Email không thay vé.','', 'https://en.thsrc.com.tw/ArticleContent/906de59a-8ea0-425a-8055-ca3afded9a3e','Hướng dẫn'],
    ['busqr','Lưu 2 QR bus 7329 và bus Qingjing','Giữ offline; QR không phải vé giấy'],
    ['zhaopaper','Lấy 2 vé giấy Zhaoping','27/12 tại Fenqihu hoặc 28/12 tại ga Alishan'],
    ['shenmu','Mua vé tàu Shenmu · 28/12','Tại ga, theo lịch thực tế'],
@@ -110,7 +111,8 @@ const prepCategories=[
    ['tac','Giấy phép nhập cảnh TAC của Anh','In bản giấy; đối chiếu với giấy tờ gốc dùng khi xin TAC'],
    ['flightprint','Xác nhận vé máy bay khứ hồi','In bản dự phòng cho 2 người'],
    ['hotelprint','Xác nhận 4 khách sạn','Ngày lưu trú, địa chỉ và thông tin liên hệ'],
-   ['railprint','Xác nhận booking HSR, mã đặt tàu Zhaoping','Bản in dự phòng; mã đặt không thay vé sử dụng'],
+   ['railprint','Xác nhận booking HSR 27/12, mã đặt tàu Zhaoping','Bản in dự phòng; mã đặt không thay vé sử dụng'],
+   ['hsr29print','Lưu / in xác nhận HSR 29/12 (dự phòng)','Email Payment Confirmation ngày 24/12; cần lấy vé T Express hoặc vé giấy riêng.'],
    ['busprint','Xác nhận booking bus 7329 và Qingjing','Bản in dự phòng; vẫn lưu QR để check-in'],
    ['insprint','Chứng nhận bảo hiểm du lịch','In khi đã mua, gồm số hỗ trợ']
   ]},
@@ -139,7 +141,7 @@ const prepCategories=[
 const prepLegacy={
  zhaoping:{c:[7],d:[0]},qingout:{cid:['qingjing-out-check'],d:[1]},qingback:{c:[9],d:[4]},
  hsr29:{c:[8],d:[3]},alishancar:{c:[6],d:[2]},airportout:{c:[11]},countdown:{c:[10]},esim:{d:[7]},
- hsrissue:{},zhaopaper:{did:['zhaoping-paper-27']},
+ hsrissue:{},hsr29issue:{did:['hsr29-issue-26']},zhaopaper:{did:['zhaoping-paper-27']},
  passports:{c:[0]},twac:{d:[5]},tac:{d:[8]},offline:{c:[2]},powerbank:{c:[3]},easycard:{c:[4]},cash:{c:[5],d:[6]},cards:{d:[11]},outfit:{d:[9]},luggage:{}
 };
 let prepTab='booking';
@@ -194,5 +196,29 @@ document.addEventListener('change',e=>{
 
 if(!data.insuranceDec24){if(![...data.bills,...data.expenses].some(x=>/bảo hiểm|travel insurance/i.test(x.title||'')))data.bills.push({id:'insurance-20261224',title:'Bảo hiểm du lịch · 2 người · 546.000 VNĐ',amount:546000/825,status:'paid',payer:'a',split:'both'});data.insuranceDec24=true;ensurePrep();data.tripPrep.done.insurance=true;try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}}
 if(!data.insurancePayerDec24){const bill=data.bills.find(x=>x.id==='insurance-20261224');if(bill)bill.payer='a';data.insurancePayerDec24=true;try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}}
+
+ // Confirm HSR 29 Dec once on new and existing devices; preserve unrelated local data.
+ if(!data.hsr29PaidDec24){
+   const match=x=>x.id==='hsr29-20261229'||(/hsr|thsr|high speed rail|tàu cao tốc/i.test(x.title||'')&&(/chiayi.*taichung|29[\/.-]12|2026-12-29/i.test(x.title||'')));
+   const title='HSR Chiayi → Taichung · 29/12 · 2 vé';
+   const bill=data.bills.find(match),exp=data.expenses.find(x=>match(x)&&Math.abs(Number(x.twd)-760)<0.01);
+   if(bill)Object.assign(bill,{title,amount:760,status:'paid',payer:'a',split:'both'});
+   else if(exp)Object.assign(exp,{payer:'a',split:'both'});
+   else data.bills.push({id:'hsr29-20261229',title,amount:760,status:'paid',payer:'a',split:'both'});
+   ensurePrep();data.tripPrep.done.hsr29=true;
+   for(const x of prepLegacyItems('hsr29'))x.done=true;
+   if(!data.deadlines.some(x=>x.id==='hsr29-issue-26'))data.deadlines.push({id:'hsr29-issue-26',date:'26/12',title:'Lấy 2 vé HSR 29/12 cùng vé 27/12 (T Express hoặc vé giấy)',done:false});
+   const day29=data.plans[4];
+   const hsr=day29.find(x=>x.id==='d4-2'||/HSR Chiayi.*Taichung/i.test(x.title));
+   const railNote='Đã thanh toán 760 TWD / 2 người (Anh trả), tàu 622 ghế tiêu chuẩn. Lấy 2 vé trước 10:08; ưu tiên lấy cùng vé 27/12 ngày 26/12. Dùng T Express hoặc vé giấy tại ga HSR / cửa hàng tiện lợi: mã đặt chỗ trong Gmail + hộ chiếu người đặt. Email xác nhận không thay vé; nếu trễ tàu vì chưa lấy vé sẽ không được hoàn tiền.';
+   if(hsr)Object.assign(hsr,{start:'10:08',end:'10:30',status:'paid',note:railNote});
+   else day29.push({id:'hsr29-ride',start:'10:08',end:'10:30',title:'HSR Chiayi → Taichung',kind:'train',status:'paid',note:railNote,done:false});
+   const car=day29.find(x=>x.id==='d4-1'||/Xe riêng.*HSR Chiayi/i.test(x.title));
+   if(car)car.note=(car.note?car.note+' | ':'')+'Mục tiêu đến ga HSR Chiayi trước 09:30, tàu khởi hành 10:08; chốt giờ xe với chỗ ở.';
+   const transfer=day29.find(x=>x.id==='d4-3'||/Exit 5, Platform 3/i.test(x.title));
+   if(transfer)Object.assign(transfer,{start:'10:30',end:'11:15',note:'45 phút chuyển tiếp từ HSR đến quầy Nantou Bus tầng 1, Exit 5. Có mặt trước 11:15 để check-in, xuất trình QR và nhận phiếu lên xe; kiểm tra điểm đón trên voucher (Platform 3).'});
+   data.hsr29PaidDec24=true;
+   try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}
+ }
 data.settings.dark=false;render();welcome();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}</script></body></html>
