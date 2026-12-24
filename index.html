@@ -192,6 +192,7 @@ document.addEventListener('change',e=>{
  if(item){prepSet(item,e.target.checked);save()}
 });
 
-if(!data.insuranceDec24){if(![...data.bills,...data.expenses].some(x=>/bảo hiểm|travel insurance/i.test(x.title||'')))data.bills.push({id:'insurance-20261224',title:'Bảo hiểm du lịch · 2 người · 546.000 VNĐ',amount:546000/825,status:'paid',payer:'',split:'both'});data.insuranceDec24=true;ensurePrep();data.tripPrep.done.insurance=true;try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}}
+if(!data.insuranceDec24){if(![...data.bills,...data.expenses].some(x=>/bảo hiểm|travel insurance/i.test(x.title||'')))data.bills.push({id:'insurance-20261224',title:'Bảo hiểm du lịch · 2 người · 546.000 VNĐ',amount:546000/825,status:'paid',payer:'a',split:'both'});data.insuranceDec24=true;ensurePrep();data.tripPrep.done.insurance=true;try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}}
+if(!data.insurancePayerDec24){const bill=data.bills.find(x=>x.id==='insurance-20261224');if(bill)bill.payer='a';data.insurancePayerDec24=true;try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}}
 data.settings.dark=false;render();welcome();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}</script></body></html>
