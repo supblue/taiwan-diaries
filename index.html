@@ -270,5 +270,35 @@ document.addEventListener('click',e=>{let b=e.target.closest('[data-kw]');if(!b)
 
 if(!data.alishanBusDec28){const p=data.plans[3];const breakfast=p.find(x=>x.title==='Ăn sáng');if(breakfast)breakfast.end='08:00';const out=p.find(x=>x.title==='Shizhuo → Alishan');if(out){Object.assign(out,{start:'08:40',end:'09:40',title:'Bus 7322C · Shizhuo → Alishan',note:'Chuyến mục tiêu 08:40 tại 石棹; giờ đến dự kiến 09:40. EasyCard; chưa xác nhận ghế. Giờ tham khảo, kiểm tra lại bảng xe thực tế.',status:'plan'});p.splice(p.indexOf(out),0,{id:'d3-shuttle-dec28',start:'08:00',end:'08:20',title:'YunMinGi Building 2 → trạm Shizhuo',note:'Rời homestay lúc 08:00. Xe đưa đón 300 TWD/2 người nếu đặt tài xế; chưa xác nhận booking.',kind:'train',status:'need',done:false})}const back=p.find(x=>x.title==='Alishan → Shizhuo');if(back)Object.assign(back,{start:'',end:'',title:'Bus Alishan → Shizhuo · chọn sau',note:'Giờ khởi hành → đến dự kiến (tham khảo, cần kiểm tra lại): 14:40 → 15:20 (7322); 15:10 → 15:50 (7322C); 15:40 → 16:20 (7322C); 16:10 → 16:50 (7322); 16:40 → 17:22 (7329); 17:10 → 17:50 (7322). Chưa chốt chuyến về; liên hệ tài xế đón tại 石棹 nếu cần.',status:'need'});data.alishanBusDec28=true;try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}}
 if(!data.yunmingiPaidDec27){const b=data.bills.find(x=>/yun\s*min\s*gi/i.test(x.title));if(b)Object.assign(b,{amount:10650,status:'paid',payer:'a',split:'both'});else data.bills.push({id:'yunmingi-20261227',title:'YunMinGi · 27/12',amount:10650,status:'paid',payer:'a',split:'both'});data.yunmingiPaidDec27=true;try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}}
+// Refresh Dec 31 return timing without overwriting customized activities.
+if(!data.qingjingReturnScheduleDec29){
+ const p=data.plans?.[6];
+ if(Array.isArray(p)){
+  const ride=p.find(x=>x.id==='d6-1'&&/Bus.*Taichung/i.test(x.title));
+  if(ride){
+   const oldTimes=ride.start==='09:00'&&ride.end==='11:40';
+   const note='Chuyến 6659 rời Songgang 11:00; đón dự kiến 11:06 tại Guanshan Pasture (觀山牧區), qua Puli chuyển mã 6670H, không đổi xe. Đến Taichung Transit Center (臺中轉運中心, cạnh ga TRA) dự kiến 13:40. Check-in trước 10:40 tại bến Guanshan Pasture; chuẩn bị QR riêng, không đón ở Naruwan.';
+   if(oldTimes){
+    ride.start='11:06';ride.end='13:40';
+    if(ride.title==='Bus Songgang → Taichung')ride.title='Bus Guanshan Pasture → Taichung';
+    if(ride.status==='need'||ride.status==='plan')ride.status='paid';
+    const oldNote=ride.note||'';
+    const stale='Giờ mục tiêu; kiểm tra vé.';
+    const staleQR='📱 QR + CHECK-IN (sau khi mua): hướng dẫn hãng yêu cầu báo danh tại Qingjing Farm (Guanshan Pasture), nhận phiếu lên xe trước ít nhất 20 phút, scan QR lên/xuống. Không mặc định đón Songgang; xác nhận điểm đón khi đặt.';
+    const keep=oldNote.split(' | ').filter(t=>t!==stale&&t!==staleQR&&t.trim()).join(' | ');
+    ride.note=(keep?keep+' | ':'')+note;
+    if(!p.some(x=>x.id==='d6-guanshan-checkin'||/check.in.*Guanshan|Guanshan.*check.in/i.test(x.title)))p.splice(p.indexOf(ride),0,{id:'d6-guanshan-checkin',start:'10:40',end:'11:06',title:'Check-in tại Guanshan Pasture',note:'Đối diện chéo lối vào phía nam Qingjing Skywalk. Đi đến bến từ homestay trước giờ check-in, có hành lý; hỏi chỗ ở về phương tiện. https://maps.app.goo.gl/wjPbPiUWsZ5b9mWQ8',kind:'pin',status:'need',done:false});
+    const lunch=p.find(x=>x.id==='d6-2'&&x.title==='Gửi vali & ăn trưa'&&x.start==='12:00'&&x.end==='13:00');
+    if(lunch){lunch.start='13:40';lunch.end='';lunch.note=(lunch.note?lunch.note+' | ':'')+'Sau khi đến Taichung, thời gian linh hoạt.'}
+    const mall=p.find(x=>x.id==='d6-3'&&x.title==='LaLaport'&&x.start==='13:00'&&x.end==='15:30');
+    if(mall){mall.start='';mall.end='';mall.note=(mall.note?mall.note+' | ':'')+'Sau khi gửi vali, tùy thời gian thực tế.'}
+   }else if(!(ride.note||'').includes('Chuyến 6659 rời Songgang 11:00')){
+    ride.note=(ride.note?ride.note+' | ':'')+note;
+   }
+  }
+ }
+ data.qingjingReturnScheduleDec29=true;
+ try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}
+}
 data.settings.dark=false;render();welcome();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}</script></body></html>
