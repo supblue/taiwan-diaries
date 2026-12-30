@@ -303,5 +303,26 @@ if(!data.qingjingReturnScheduleDec29){
 /* Pharmacy near BlueSky */
 const pharmacyPreviousRender=render;
 render=function(){pharmacyPreviousRender();if(tab!=='explore')return;const h=[...$('#app').querySelectorAll('h3')].find(x=>x.textContent.trim()==='Taichung');if(!h)return;const p=document.createElement('div');p.className='panel';p.innerHTML='<h3>💊 Pharmacy near BlueSky</h3><b>宏信大藥房</b><p>45 Ziyou Rd Sec 2 · 台中市中區自由路二段45號 · khoảng 95m từ khách sạn. Giờ thứ Năm tham khảo 09:00–21:00.</p><p>Mua 張國周強胃散 · 請問有賣張國周強胃散嗎？一罐多少錢？</p><p class="caption">Chưa xác nhận tồn kho.</p><a target="_blank" rel="noopener" href="'+esc(map('宏信大藥房 台中自由路二段45號'))+'">Google Maps</a>';h.parentElement.after(p)};
+// Move the optional sunrise slot to its confirmed date.
+if(!data.hehuanshanSunriseDec31){
+ const prior=data.plans?.[5],day31=data.plans?.[6];
+ if(Array.isArray(day31)){
+  const note='Xe đón lúc 04:35 tại đường lớn; nên có mặt trước 04:25. Giờ về chưa xác nhận, cần đủ thời gian ăn sáng, checkout và đến Guanshan Pasture trước 10:40.';
+  const existing=day31.find(x=>/Hehuanshan.*sunrise|sunrise.*Hehuanshan/i.test(x.title));
+  if(existing){
+   if(!(existing.note||'').includes('Xe đón lúc 04:35'))existing.note=(existing.note?existing.note+' | ':'')+note;
+   if(existing.status==='opt'||existing.status==='need')existing.status='ok';
+  }else{
+   const original=Array.isArray(prior)?prior.find(x=>x.id==='d5-0'&&x.title==='Hehuanshan sunrise tour'&&x.start==='04:30'&&x.end==='08:00'&&x.note==='Tùy thời tiết.'&&x.status==='opt'&&!x.done):null;
+   const tour=original?{...original,id:'d6-hehuanshan-sunrise'}:{id:'d6-hehuanshan-sunrise',title:'Hehuanshan sunrise tour',kind:'nature',done:false};
+   Object.assign(tour,{start:'04:35',end:'',note,status:'ok'});
+   day31.unshift(tour);if(original)prior.splice(prior.indexOf(original),1);
+  }
+  const breakfast=day31.find(x=>x.id==='d6-0'&&x.title==='Ăn sáng, checkout'&&x.start==='07:30'&&x.end==='08:30');
+  if(breakfast){breakfast.start='';breakfast.end='';breakfast.note=(breakfast.note?breakfast.note+' | ':'')+'Sau tour, thời gian linh hoạt; đến bến check-in trước 10:40.'}
+ }
+ data.hehuanshanSunriseDec31=true;
+ try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}
+}
 data.settings.dark=false;render();welcome();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}</script></body></html>
