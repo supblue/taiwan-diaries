@@ -300,5 +300,8 @@ if(!data.qingjingReturnScheduleDec29){
  data.qingjingReturnScheduleDec29=true;
  try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}
 }
+/* Pharmacy near BlueSky */
+const pharmacyPreviousRender=render;
+render=function(){pharmacyPreviousRender();if(tab!=='explore')return;const h=[...$('#app').querySelectorAll('h3')].find(x=>x.textContent.trim()==='Taichung');if(!h)return;const p=document.createElement('div');p.className='panel';p.innerHTML='<h3>💊 Pharmacy near BlueSky</h3><b>宏信大藥房</b><p>45 Ziyou Rd Sec 2 · 台中市中區自由路二段45號 · khoảng 95m từ khách sạn. Giờ thứ Năm tham khảo 09:00–21:00.</p><p>Mua 張國周強胃散 · 請問有賣張國周強胃散嗎？一罐多少錢？</p><p class="caption">Chưa xác nhận tồn kho.</p><a target="_blank" rel="noopener" href="'+esc(map('宏信大藥房 台中自由路二段45號'))+'">Google Maps</a>';h.parentElement.after(p)};
 data.settings.dark=false;render();welcome();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}</script></body></html>
