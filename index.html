@@ -324,5 +324,6 @@ if(!data.hehuanshanSunriseDec31){
  data.hehuanshanSunriseDec31=true;
  try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}
 }
+if(!data.hotelPayersJan1){for(const [re,payer] of [[/cotswold/i,'b'],[/yun\s*min\s*gi/i,'a'],[/blue\s*sky/i,'a']]){const b=data.bills.find(x=>re.test(x.title));if(b)Object.assign(b,{status:'paid',payer,split:'both'})}data.hotelPayersJan1=true;try{localStorage.setItem('taiwan-diaries-v1',JSON.stringify(data))}catch(e){storageOK=false}}
 data.settings.dark=false;render();welcome();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}</script></body></html>
